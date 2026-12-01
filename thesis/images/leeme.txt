@@ -1,0 +1,2 @@
+Coloque en esta carpeta las figuras del trabajo.
+Se incluyen con \includegraphics{nombre_del_archivo} (sin escribir images/).

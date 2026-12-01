@@ -1,0 +1,30 @@
+% usa package caption
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup[table]{labelfont=bf, labelsep=newline}
+\captionsetup[figure]{labelfont=bf, labelsep=period}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%        key words - palabras clave
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\providecommand{\keywords}[1]{%
+  {\small\textbf{\textit{Keywords --- } #1}}%
+}
+
+\providecommand{\palabrasclave}[1]{%
+  {\small\textbf{\textit{Palabras clave --- } #1}}%
+}
+
+
+%usa package array
+% nuevo tipo de columna (P mayuscula) que centra el texto
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+
+
+% nombres de la tabla de contenido, listas, figuras y tablas (paquete babel)
+\addto\captionsspanish{%
+  \renewcommand{\contentsname}{TABLA DE CONTENIDO}%
+  \renewcommand{\listfigurename}{LISTA DE FIGURAS}%
+  \renewcommand{\listtablename}{LISTA DE TABLAS}%
+  \renewcommand{\figurename}{Fig.}%
+  \renewcommand{\tablename}{TABLA}%
+}

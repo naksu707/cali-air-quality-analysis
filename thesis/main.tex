@@ -1,0 +1,337 @@
+% !TeX program = xelatex
+% En Overleaf: Menú > Compilador (Compiler) > XeLaTeX. Ver Readme.md
+\documentclass[12pt]{article}
+\usepackage[letterpaper, margin=2.5cm]{geometry}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  matemáticas (antes de fontspec)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  fuente (compilar con XeLaTeX)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[no-math]{fontspec} % quite [no-math] si presenta error en compilacion
+% Times New Roman si está instalada (Windows, macOS, Overleaf). Si no está
+% se usa TeX Gyre Termes, un clon libre de Times incluido en TeX Live.
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{texgyretermes}[
+      Extension      = .otf,
+      UprightFont    = *-regular,
+      BoldFont       = *-bold,
+      ItalicFont     = *-italic,
+      BoldItalicFont = *-bolditalic]}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  párrafos
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setlength{\parskip}{1em}      % espacio vertical entre párrafos
+\setlength{\parindent}{1.2cm}  % sangría de 1.2 cm en la primera línea del párrafo
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  evita que coloque guiones al justificar
+%  https://sumanta679.wordpress.com/2009/05/20/latex-justify-without-hyphenation/
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tolerance=1000
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  paquetes de la plantilla (idioma, tablas, figuras, títulos,
+%  interlineado 1.5, etc.)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{template/packages.tex}
+
+% listas sin sangría y con poco espacio entre ítems (paquete enumitem)
+\setlist[itemize]{leftmargin=*, topsep=2pt, itemsep=1pt, parsep=0pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% paquete para referencias
+% (se carga después de babel para que tome el idioma español)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[style=ieee]{biblatex}
+\addbibresource{bibs/sample.bib}
+
+% coloca s.f. cuando la referencia no tiene año
+% https://tex.stackexchange.com/questions/612417/biblatex-and-entries-with-no-date-part-2
+\renewbibmacro*{date}{%
+  \iffieldundef{year}
+    {\bibstring{nodate}}
+    {\printdate}}
+
+\DeclareFieldFormat{url}{[Internet]\adddot\space\bibstring{urlfrom}\space\url{#1}}
+
+\DeclareFieldFormat{urldate}{\adddot\addspace[\bibstring{urlseen}\addcolon\space #1]}
+
+% separador entre los elementos de cada entrada de la bibliografía
+\renewcommand*{\newunitpunct}{\addcomma\space}
+%\renewcommand*{\newunitpunct}{\addperiod\space}
+
+\DefineBibliographyStrings{spanish}{%
+  urlfrom = {Disponible en},
+  urlseen = {Consultado}
+}
+
+
+\newbibmacro*{author+title+date}{%
+  \ifnameundef{editor}
+    {}
+    {%
+      \usebibmacro{editor}%
+      \setunit{\addspace}%
+      \printnames[byeditor]{editor}%
+      \clearname{editor}%
+      \newunit
+    }%
+  \usebibmacro{byeditorx}%
+  \usebibmacro{bytranslator+others}%
+  \ifnameundef{author}
+  {%
+    \printfield{title}
+    \printtext[parens]{\usebibmacro{date}}
+  }%
+  {%
+      \usebibmacro{author}\addcomma\space%
+      \printtext[parens]{\usebibmacro{date}} \adddot \addspace %
+      \printfield{title} \adddot
+  }%
+}
+
+
+
+\DeclareBibliographyDriver{online}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  %\usebibmacro{author/editor+others/translator+others}%
+  \usebibmacro{author+title+date}%
+  %\setunit{\adddot\addspace}% ELIMINADO
+  %\usebibmacro{title}%        ELIMINADO
+  \setunit{\adddot\addspace}%
+  \printlist{language}%
+  \setunit{\adddot\addspace}%
+  \usebibmacro{byauthor}%
+  \setunit{\adddot\addspace}%
+  \usebibmacro{byeditor+others}%
+  \setunit{\adddot\addspace}%
+  \printfield{version}%
+  \setunit{\adddot\addspace}%
+  \printfield{note}%
+  \newunit\newblock
+  \printlist{organization}%
+  \setunit{\adddot\addspace}%
+  \iftoggle{bbx:eprint}
+    {\usebibmacro{eprint}}
+    {}%
+  \setunit{\adddot\addspace}%
+  %\printtext[parens]{\usebibmacro{date}}% ELIMINADO
+  %\newunit\newblock                     % ELIMINADO
+  \usebibmacro{url+urldate}%
+  \setunit{\adddot\addspace}%
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \newunit\newblock
+  \iftoggle{bbx:related}
+    {\usebibmacro{related:init}%
+     \usebibmacro{related}}
+    {}%
+  \usebibmacro{finentry}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% hipervínculos: enlaza la tabla de contenido con las páginas.
+% hyperref se carga de último para que no choque con titlesec,
+% tocloft, caption, biblatex, etc.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[linktoc=all]{hyperref}
+% las URL usan la misma fuente que el resto del documento
+\urlstyle{same}
+
+%\usepackage{showframe}% http://ctan.org/pkg/showframe
+
+\input{template/toc}
+\input{template/sections_config.tex}
+\input{template/config}
+
+\input{template/celdas.tex}
+\input{parametros.tex}
+
+% metadatos del PDF (título y autor que muestran los visores de PDF)
+\hypersetup{pdftitle={\titulo}, pdfauthor={\autorescitacion}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%    encabezado (paquetes fancyhdr y xcolor)
+%    Nota paquete tocloft: importarlo con
+%       la opcion titles para que no intervenga
+%       en la definicion de las cabeceras de
+%       la tabla de contenido, figuras, etc
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\headrulewidth}{1pt}% grosor de la línea del encabezado
+% línea del encabezado de color naranja
+\renewcommand{\headrule}{\hbox to\headwidth{%
+    \color{orange}\leaders\hrule height \headrulewidth\hfill}}
+
+\fancyhead{} % borra todos los campos del encabezado
+\fancyhead[L]{\fontsize{10}{12}\selectfont\textcolor{gray}{\tituloencabezado}}
+\fancyhead[R]{\textcolor{gray}{\thepage}}
+\fancyfoot{} % borra todos los campos del pie de página
+\setlength{\headheight}{24.64995pt}
+
+%------------ Inicia Documento -------------------%
+\begin{document}
+
+\pagenumbering{arabic}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  oculta las cabeceras
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagestyle{empty}  % oculta las cabeceras  (header)
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%    Portadas
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{templatepages/paginaportada}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% cambia la fuente a 10 pt
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\footnotesize
+\input{templatepages/paginalegal}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  regresa la fuente a 12 pt
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\normalsize
+
+\input{templatepages/paginadedicatoria}
+
+
+% tabla de contenido
+\tableofcontents{}
+\cleardoublepage{}
+
+% lista de tablas
+\listoftables
+\cleardoublepage{}
+
+%lista de figuras
+\listoffigures
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  RESUMEN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\clearpage %or \cleardoublepage          %──────────────────────────────────────────────┐
+\phantomsection                          %  seccion sin numeracion y listado en la      │
+\addcontentsline{toc}{section}{RESUMEN}  %  tabla de contenido                          │
+\section*{RESUMEN}                       % (https://en.wikibooks.org/wiki/LaTeX/Document_Structure#Section_numbering)
+                                         %───────────────────────────────────────────
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  muestra de nuevo las cabeceras
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\pagestyle{fancy} %  muestra la cabecera (header)
+
+
+\input{sections/resumen.tex}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  ABSTRACT (en inglés)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\clearpage %or \cleardoublepage             %───────────────────────────────────────────
+\phantomsection                             %  seccion sin numeracion y listado en la
+\addcontentsline{toc}{section}{ABSTRACT}    %  tabla de contenido
+\section*{ABSTRACT}                         % (https://en.wikibooks.org/wiki/LaTeX/Document_Structure#Section_numbering)
+                                            %───────────────────────────────────────────
+
+\begin{otherlanguage}{english}
+\input{sections/abstract.tex}
+\end{otherlanguage}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  CUERPO DEL DOCUMENTO
+%  cada \section inicia en una página nueva (ver template/sections_config.tex)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\setcounter{secnumdepth}{5}
+\section{INTRODUCCIÓN}
+\input{sections/introduction.tex}
+
+\section{PLANTEAMIENTO DEL PROBLEMA}
+\input{sections/plante.tex}
+
+\section{JUSTIFICACIÓN}
+\input{sections/justificacion.tex}
+
+\section{OBJETIVOS}
+
+\input{sections/objetivos.tex}
+\input{sections/objetivo_general.tex}
+\input{sections/objetivos_especificos.tex}
+
+
+\section{HIPÓTESIS}
+\input{sections/hipotesis.tex}
+
+\section{MARCO TEÓRICO}
+\input{sections/marco_teorico.tex}
+
+\section{METODOLOGÍA}
+\input{sections/metodologia.tex}
+
+\section{RESULTADOS}
+\input{sections/resultados.tex}
+
+\section{DISCUSIÓN}
+\input{sections/discusion.tex}
+
+\section{CONCLUSIONES}
+\input{sections/conclusiones.tex}
+
+\section{TRABAJOS FUTUROS}
+\input{sections/trabajos_futuros.tex}
+
+% si el programa pide RECOMENDACIONES, descomente:
+%\section{RECOMENDACIONES}
+%\input{sections/recomendaciones.tex}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  REFERENCIAS
+%  \clearpage va antes de \phantomsection para que el enlace de la tabla
+%  de contenido apunte a la página de las referencias y no a la anterior.
+%  \phantomsection es necesario porque titlesec cambia el comportamiento
+%  interno de las secciones y la entrada manual de [heading=bibintoc]
+%  quedaría sin ancla.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\phantomsection
+\printbibliography[heading=bibintoc, title={REFERENCIAS}]
+
+\end{document}
+
+
+% TODO: parametro para texto de dedicatoria  [        ]   0%
+% TODO: arreglar  warnings en TOC enlazable  [========] 100% ok
+% TODO: ejemplo de graficos                  [========] 100% ok
+% TODO: ejemplo de tablas                    [========] 100% ok
+% TODO: keywords en el abstract              [========] 100% ok
+% TODO: Varios autores en paramteros.tex     [========] 100% ok
+% TODO: parametros.tex                       [========] 100% ok
+% TODO: fechas de las referencias en español [========] 100% ok
+% TODO: referencias en mayuscula             [========] 100% ok
+% TODO: Planteamiento del problema           [========] 100% ok
+% TODO: referencias en la tabla de contenido [========] 100% ok

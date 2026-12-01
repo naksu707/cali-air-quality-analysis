@@ -1,0 +1,54 @@
+% encabezados y colores
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+% tabla de contenido
+% la opcion titles evita que sobreescriba
+% los encabezados de fancyhdr.
+\usepackage[titles]{tocloft}
+
+% formato de los títulos de las secciones (ver template/sections_config.tex).
+% Cambia el comportamiento interno de las secciones: agregue \phantomsection
+% antes de cada adición manual a la tabla de contenido (incluida la
+% bibliografía) para que el enlace apunte a la página correcta.
+\usepackage{titlesec}
+
+\usepackage{indentfirst}
+
+% idioma: español como idioma principal; inglés para el abstract.
+%   es-noshorthands: desactiva los atajos de babel-spanish (", << >>, ~) que
+%                    rompen \includegraphics y las columnas >{...} de las tablas
+%   es-tabla:        "Tabla" en vez de "Cuadro"
+%   es-nolists:      conserva las viñetas por defecto de las listas
+\usepackage[english, spanish, es-noshorthands, es-tabla, es-nolists]{babel}
+\usepackage{csquotes}
+
+% listas (la configuración está en main.tex)
+\usepackage{enumitem}
+
+% tablas
+% para tablas que deben partirse entre páginas use el entorno xltabular
+% (igual que tabularx, con columnas X, pero basado en longtable)
+\usepackage{array, tabularx, longtable, xltabular}
+\usepackage{ragged2e}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+
+% figuras
+\usepackage{graphicx}
+\usepackage{graphbox}
+\usepackage[export]{adjustbox} % alinear figuras
+\usepackage{caption}
+% carpeta donde se buscan las figuras del trabajo: \includegraphics{mi_figura}
+\graphicspath{{images/}}
+
+% código fuente (opcional)
+% minted requiere Python + Pygments y compilar con -shell-escape
+% (ver Readme.md). Descomente la siguiente línea si va a incluir código:
+%\usepackage{minted}
+
+% interlineado 1.5
+\usepackage{setspace}
+\onehalfspacing

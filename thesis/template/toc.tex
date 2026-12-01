@@ -1,0 +1,28 @@
+\renewcommand{\cftpartleader}{\cftdotfill{\cftdotsep}} % for parts
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}} % for sections, if you really want! (It is default in report and book class (So you may not need it).
+
+% centra la lista de figuras
+\renewcommand{\cftloftitlefont}{\hspace*{\fill}\Huge\bfseries}
+\renewcommand{\cftafterloftitle}{\hspace*{\fill}}
+% centra la lista de tablas
+\renewcommand{\cftlottitlefont}{\hspace*{\fill}\Huge\bfseries}
+\renewcommand{\cftafterlottitle}{\hspace*{\fill}}
+% centra la tabla de contenido
+\renewcommand{\cfttoctitlefont}{\hspace*{\fill}\Huge\bfseries}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+
+\setcounter{tocdepth}{5}
+\setlength{\cftsecindent}{0pt}% sangría de \section
+\setlength{\cftsubsecindent}{1.5em}% sangría de \subsection
+\setlength{\cftsubsubsecindent}{2.0em}% sangría de \subsubsection
+\setlength{\cftparaindent}{2.5em}% sangría de \paragraph
+\setlength{\cftsubparaindent}{3.0em}% sangría de \subparagraph
+
+\setlength{\cftsecnumwidth}{3.0em}
+\setlength{\cftsubsecnumwidth}{1.5em}% ancho del número de \subsection
+\setlength{\cftsubsubsecnumwidth}{2.0em}% ancho del número de \subsubsection
+\setlength{\cftparanumwidth}{1.5em}% ancho del número de \paragraph
+\setlength{\cftsubparanumwidth}{1.5em}% ancho del número de \subparagraph
+
+
+
