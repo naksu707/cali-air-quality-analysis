@@ -13,36 +13,36 @@ The Montréal side of the comparison lives in its own repository:
 
 ---
 
-## Proyecto de grado (borrador inicial)
+## Master's thesis (initial draft)
 
-> El documento completo está en la carpeta [`thesis/`](thesis/). Es un primer borrador y todavía no incluye referencias.
+> The full document (in Spanish, LaTeX) is in the [`thesis/`](thesis/) folder. This is a first draft and does not include references yet.
 
-### Pregunta de investigación
+### Research question
 
-*¿Qué tan expuesta está la población de Cali a niveles de contaminación del aire que representan un riesgo para la salud respiratoria y qué variables atmosféricas explican esos episodios, a partir de métodos validados con datos de Montréal?*
+*How exposed is the population of Cali to air pollution levels that pose a risk to respiratory health, and which atmospheric variables explain those episodes, based on methods validated with Montréal data?*
 
-### Planteamiento del problema
+### Problem statement
 
-La contaminación del aire es uno de los principales riesgos ambientales para la salud, sobre todo para niños, adultos mayores y personas con enfermedades respiratorias. En Cali, el DAGMA mide la calidad del aire y publica sus datos en el portal de datos abiertos de la Alcaldía, pero el problema no es la falta de datos, sino que todavía no se sabe qué tan expuesta está la población a niveles que superan los valores guía de la OMS.
+Air pollution is one of the main environmental health risks, especially for children, older adults and people with respiratory conditions. In Cali, the city's environmental authority (DAGMA) monitors air quality and publishes the data on the city's open data portal. The problem is not a lack of data, but that it is still unknown how exposed the population is to levels above the WHO air quality guidelines.
 
-Además, la concentración de contaminantes también depende de las condiciones atmosféricas, y por la ubicación de Cali entre cordilleras no se puede asumir que las relaciones observadas en otras ciudades se cumplan igual. Montréal, con datos más completos (9 estaciones de la RSQA, 2013–2025, ya consolidadas), sirve como referencia para desarrollar y validar los métodos que luego se entrenan con datos de Cali.
+Pollutant concentrations also depend on atmospheric conditions, and because Cali lies between mountain ranges, relationships observed in other cities cannot be assumed to hold in the same way. Montréal, with more complete data (9 RSQA stations, 2013–2025, already consolidated), serves as a reference to develop and validate the methods, which are then retrained with Cali data.
 
-**Delimitación:** Cali; PM2.5, NO₂ y O₃; riesgo para la salud entendido como superación de los valores guía de la OMS; exposición estimada en las estaciones de monitoreo. Quedan fuera los datos clínicos, los costos económicos y las proyecciones a futuro.
+**Scope:** Cali; PM2.5, NO₂ and O₃; health risk defined as exceeding the WHO air quality guidelines; exposure estimated at monitoring stations. Clinical data, economic costs and future projections are out of scope.
 
-### Justificación
+### Justification
 
-Mientras no se sepa con qué frecuencia se superan los valores guía de la OMS ni qué condiciones atmosféricas favorecen esos episodios, ni la comunidad ni las entidades ambientales y de salud cuentan con evidencia para actuar. El trabajo es posible porque los datos ya existen y son abiertos, y usar Montréal como referencia permite probar los métodos con datos más completos antes de aplicarlos en Cali.
+As long as it is unknown how often the WHO guidelines are exceeded and which atmospheric conditions drive those episodes, neither the community nor environmental and health authorities have evidence to act on. The project is feasible because the data already exist and are open, and using Montréal as a reference makes it possible to test the methods on more complete data before applying them to Cali.
 
-### Objetivos
+### Objectives
 
-**General:** Evaluar la exposición de la población de Cali a niveles de contaminación del aire que representan un riesgo para la salud respiratoria e identificar las variables atmosféricas que explican esos episodios, a partir de métodos validados con datos de Montréal.
+**General:** Assess the exposure of Cali's population to air pollution levels that pose a risk to respiratory health and identify the atmospheric variables that explain those episodes, based on methods validated with Montréal data.
 
-**Específicos:**
+**Specific:**
 
-1. Caracterizar las fuentes de datos de calidad del aire y de variables atmosféricas de Cali y Montréal, evaluando su cobertura, completitud y confiabilidad.
-2. Diseñar una metodología para estimar la exposición a contaminantes frente a los valores guía de la OMS y modelar su relación con las variables atmosféricas, validándola con los datos de Montréal.
-3. Desarrollar, con los datos de Cali, modelos que estimen la exposición de la población y determinen las variables atmosféricas que explican los episodios de contaminación.
-4. Validar los modelos mediante métricas de desempeño y contrastar los resultados de exposición con los valores guía de la OMS.
+1. Characterize the air quality and atmospheric data sources for Cali and Montréal, assessing their coverage, completeness and reliability.
+2. Design a methodology to estimate pollutant exposure against the WHO guidelines and model its relationship with atmospheric variables, validating it with Montréal data.
+3. Develop models with Cali data that estimate population exposure and determine the atmospheric variables that explain pollution episodes.
+4. Validate the models using performance metrics and compare the exposure results against the WHO guidelines.
 
 ---
 
