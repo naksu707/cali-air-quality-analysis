@@ -1,0 +1,35 @@
+% =====================================================================
+%  II. PLANTEAMIENTO DEL PROBLEMA — borrador inicial (sin referencias)
+%  Los comentarios TODO marcan dónde falta buscar una fuente o un dato.
+%  No aparecen en el PDF.
+% =====================================================================
+
+La contaminación del aire es uno de los principales riesgos ambientales para la salud, ya que está relacionada con la aparición y el empeoramiento de enfermedades respiratorias. Sus efectos se sienten más en los grupos sensibles, como los niños, los adultos mayores y las personas que ya tienen alguna enfermedad respiratoria o cardiovascular. Por esta razón, la Organización Mundial de la Salud (OMS) define valores guía para los principales contaminantes, que sirven como referencia de lo que se considera seguro para la salud.
+% TODO: citar las guías de calidad del aire de la OMS (2021) y buscar cifras de efectos en salud.
+
+En Santiago de Cali, el Departamento Administrativo de Gestión del Medio Ambiente (DAGMA) mide la calidad del aire con una red de estaciones de monitoreo y publica sus datos en el portal de datos abiertos de la Alcaldía. Estas estaciones registran contaminantes como el material particulado fino (PM\textsubscript{2.5}), el dióxido de nitrógeno (NO\textsubscript{2}) y el ozono (O\textsubscript{3}), además de variables atmosféricas como la temperatura, el viento, la humedad y la lluvia.
+% TODO: verificar número de estaciones, contaminantes y periodo disponible en datos.cali.gov.co.
+
+Sin embargo, el problema no es la falta de datos, sino que todavía no se sabe qué tan expuesta está la población de Cali a niveles de contaminación que representan un riesgo para su salud. Los datos existen, pero no se han analizado de forma conjunta para establecer con qué frecuencia y en qué momentos se superan los valores guía de la OMS. Además, la información se publica por estación, en archivos separados y con vacíos, lo que dificulta usarla para responder este tipo de preguntas.
+% TODO: verificar los vacíos en los datos y si existe un análisis oficial de exposición frente a la OMS.
+
+A esto se suma que la concentración de contaminantes no depende solo de lo que se emite. También depende de las condiciones atmosféricas, que pueden ayudar a dispersar los contaminantes o hacer que se acumulen. En el caso de Cali, su ubicación entre cordilleras puede hacer que el viento se comporte de una forma distinta a la de otras ciudades, por lo que no se puede asumir que las relaciones observadas en otros lugares se cumplan igual aquí. Hoy no se conoce qué variables atmosféricas explican los episodios de mayor contaminación en la ciudad.
+% TODO: buscar estudios sobre meteorología y contaminación en Cali o en ciudades de topografía similar.
+
+Como punto de referencia, en Montréal (Canadá) la red de monitoreo de la calidad del aire (RSQA) mide los contaminantes de forma continua y publica sus datos. Para este trabajo ya se consolidaron los datos de nueve estaciones de la RSQA entre 2013 y 2025, con concentraciones diarias de NO\textsubscript{2}, PM\textsubscript{2.5} y O\textsubscript{3}, y se unieron con variables atmosféricas. Contar con datos más completos permite desarrollar y validar allí los métodos de análisis, para después aplicar la misma estructura en Cali, entrenando los modelos con los datos de la ciudad.
+
+El problema que se aborda en este trabajo se delimita así:
+\begin{itemize}
+  \item \textbf{Lugar:} Santiago de Cali, con Montréal como referencia metodológica.
+  \item \textbf{Contaminantes:} PM\textsubscript{2.5}, NO\textsubscript{2} y O\textsubscript{3}.
+  \item \textbf{Riesgo para la salud:} se entiende como la superación de los valores guía de la OMS, que se usan como eje común para ambas ciudades.
+  \item \textbf{Exposición:} se estima a partir de las mediciones de las estaciones de monitoreo, no por persona ni por barrio.
+  \item \textbf{Fuera del alcance:} los datos clínicos o de enfermedades, los costos económicos asociados y las proyecciones a futuro.
+\end{itemize}
+% TODO: definir el periodo de análisis según los datos disponibles de Cali.
+
+A partir de lo anterior, se plantea la siguiente pregunta:
+
+\begin{quote}
+\textit{¿Qué tan expuesta está la población de Cali a niveles de contaminación del aire que representan un riesgo para la salud respiratoria y qué variables atmosféricas explican esos episodios, a partir de métodos validados con datos de Montréal?}
+\end{quote}
